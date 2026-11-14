@@ -1,3 +1,8 @@
+v1.5.7 — 2026-11-14
+
+Changed files:
+- soundwave.php
+
 v1.5.6 — 2026-10-22
 
 Changed files:
