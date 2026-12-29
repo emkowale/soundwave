@@ -81,6 +81,16 @@ function sw_compose_payload($order_ref, $ctx = []) {
     if (function_exists('swp_extract_coupon_meta')) {
         $meta_data = array_merge($meta_data, swp_extract_coupon_meta($order));
     }
+    $fulfillment_method = (string) $order->get_meta('_starscream_fulfillment_method');
+    if ($fulfillment_method !== '') {
+        $meta_data[] = ['key' => 'Fulfillment Method', 'value' => $fulfillment_method];
+        $meta_data[] = ['key' => 'Fulfillment Label', 'value' => (string) $order->get_meta('_starscream_fulfillment_label')];
+        $destination = json_decode((string) $order->get_meta('_starscream_fulfillment_destination'), true);
+        if (is_array($destination) && $destination) {
+            $meta_data[] = ['key' => 'Fulfillment Destination', 'value' => wp_json_encode($destination)];
+            if ($fulfillment_method !== 'customer_shipping') $shipping = array_merge($shipping, $destination);
+        }
+    }
 
     $payload = [
         'billing'        => $billing,
